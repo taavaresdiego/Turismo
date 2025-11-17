@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bananeiras Tour - Mapa Interativo</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+</style>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#E8B965", 
+            "background-light": "#f6f8f6",
+            "background-dark": "#102216",
+            "card-light": "#ffffff",
+            "card-dark": "#1A2E22",
+            "text-light": "#111813",
+            "text-dark": "#E0E8E3",
+            "text-muted-light": "#4A6B5D",
+            "text-muted-dark": "#A3B8A8",
+            "accent-green": "#4A6B5D",
+            "accent-blue": "#6C8CA3",
+            "accent-earth": "#D9C5B2",
+            "border-light": "#e5e7eb", // Adicionado para manter compatibilidade com o layout do mapa
+            "border-dark": "#1f2937",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"],
+            "serif": ["Cormorant Garamond", "serif"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+</script>
+<style type="text/tailwindcss">
+    body {
+    @apply font-display bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark;
+    }
+</style>
+</head>
+<body class="antialiased bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-screen min-h-screen w-full flex-col group/design-root overflow-hidden">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-black/10 dark:border-white/10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm px-6 lg:px-10 py-3 z-20 flex-shrink-0">
+    <div class="flex items-center gap-4 text-text-light dark:text-text-dark">
+    <div class="h-8 w-8 text-primary">
+    <svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+    <path d="M13.8261 17.4264C16.7203 18.1174 20.2244 18.5217 24 18.5217C27.7756 18.5217 31.2797 18.1174 34.1739 17.4264C36.9144 16.7722 39.9967 15.2331 41.3563 14.1648L24.8486 40.6391C24.4571 41.267 23.5429 41.267 23.1514 40.6391L6.64374 14.1648C8.00331 15.2331 11.0856 16.7722 13.8261 17.4264Z"></path>
+    <path clip-rule="evenodd" d="M39.998 12.236C39.9944 12.2537 39.9875 12.2845 39.9748 12.3294C39.9436 12.4399 39.8949 12.5741 39.8346 12.7175C39.8168 12.7597 39.7989 12.8007 39.7813 12.8398C38.5103 13.7113 35.9788 14.9393 33.7095 15.4811C30.9875 16.131 27.6413 16.5217 24 16.5217C20.3587 16.5217 17.0125 16.131 14.2905 15.4811C12.0012 14.9346 9.44505 13.6897 8.18538 12.8168C8.17384 12.7925 8.16216 12.767 8.15052 12.7408C8.09919 12.6249 8.05721 12.5114 8.02977 12.411C8.00356 12.3152 8.00039 12.2667 8.00004 12.2612C8.00004 12.261 8 12.2607 8.00004 12.2612C8.00004 12.2359 8.0104 11.9233 8.68485 11.3686C9.34546 10.8254 10.4222 10.2469 11.9291 9.72276C14.9242 8.68098 19.1919 8 24 8C28.8081 8 33.0758 8.68098 36.0709 9.72276C37.5778 10.2469 38.6545 10.8254 39.3151 11.3686C39.9006 11.8501 39.9857 12.1489 39.998 12.236ZM4.95178 15.2312L21.4543 41.6973C22.6288 43.5809 25.3712 43.5809 26.5457 41.6973L43.0534 15.223C43.0709 15.1948 43.0878 15.1662 43.104 15.1371L41.3563 14.1648C43.104 15.1371 43.1038 15.1374 43.1497 15.0527C43.1738 15.0075 43.2062 14.9455 43.244 14.8701C43.319 14.7208 43.4196 14.511 43.5217 14.2683C43.6901 13.8679 44 13.0689 44 12.2609C44 10.5573 43.003 9.22254 41.8558 8.2791C40.6947 7.32427 39.1354 6.55361 37.385 5.94477C33.8654 4.72057 29.133 4 24 4C18.867 4 14.1346 4.72057 10.615 5.94478C8.86463 6.55361 7.30529 7.32428 6.14419 8.27911C4.99695 9.22255 3.99999 10.5573 3.99999 12.2609C3.99999 13.1275 4.29264 13.9078 4.49321 14.3607C4.60375 14.6102 4.71348 14.8196 4.79687 14.9689C4.83898 15.0444 4.87547 15.1065 4.9035 15.1529C4.91754 15.1762 4.92954 15.1957 4.93916 15.2111L4.94662 15.223L4.95178 15.2312ZM35.9868 18.996L24 38.22L12.0131 18.996C12.4661 19.1391 12.9179 19.2658 13.3617 19.3718C16.4281 20.1039 20.0901 20.5217 24 20.5217C27.9099 20.5217 31.5719 20.1039 34.6383 19.3718C35.082 19.2658 35.5339 19.1391 35.9868 18.996Z" fill-rule="evenodd"></path>
+    </svg>
+    </div>
+    <h2 class="text-text-light dark:text-text-dark text-lg font-bold font-display leading-tight tracking-[-0.015em]">Bananeiras Tour</h2>
+    </div>
+    <div class="hidden lg:flex flex-1 justify-center items-center gap-6">
+    <a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal hover:text-primary" href="../index.html">Home</a>
+    <a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal hover:text-primary" href="./historia.html">História</a>
+    <a class="text-primary font-bold text-sm leading-normal" href="#">Mapa</a>
+   <a class="text-sm font-medium hover:text-primary text-text-muted-light dark:text-text-muted-dark" href="./pontos.html">Atrações</a>
+    <a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal hover:text-primary" href="./roteiro.html">Roteiros</a>
+    <a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal hover:text-primary" href="./eventos.html">Eventos</a>
+    <a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal hover:text-primary" href="#">Guia Prático</a>
+    <a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal hover:text-primary" href="#">Contato</a>
+    </div>
+    <div class="flex items-center gap-2">
+    <button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-background-dark text-sm font-bold leading-normal tracking-[0.015em]">
+    <span class="truncate">Entrar</span>
+    </button>
+    <button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-card-light dark:bg-card-dark border border-black/10 dark:border-white/10 text-text-light dark:text-text-dark gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5">
+    <span class="material-symbols-outlined text-text-light dark:text-text-dark">language</span>
+    </button>
+    </div>
+</header>
+<main class="flex flex-1 overflow-hidden">
+<aside class="w-full max-w-sm flex-shrink-0 flex flex-col bg-card-light dark:bg-card-dark border-r border-black/10 dark:border-white/10 overflow-y-auto">
+<div class="p-4">
+<div class="flex flex-col gap-3">
+<div class="flex gap-3 items-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12" data-alt="Abstract gradient of green and gold" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAfnKBgv60UlXj9FskHNyvOp4vWn2h3smAABukL3Zt03FKP74_tHADooGO0uBhMI0rVmoRtGP64P8Ly6GlWKETjeMf9LwGZBFZnzUgO1KbFznBEkkcwC-QQydDX-8jCgKuo1qN4oAKpBfKJhl6jkQZCSzk3CBydY4P0jFQDJsKgAyPMFDff3Mm7rFlRujgehTcR0v62u8RXWC5fFOnnlJ8YtZ6Oc3oelAbNeYwTppMYrdHyAZWikVA4waN8l12e0JACta76EATCHHY2");'></div>
+<div class="flex flex-col">
+<h1 class="text-text-light dark:text-text-dark text-base font-serif font-bold leading-normal">Mapa Interativo</h1>
+<p class="text-text-muted-light dark:text-text-muted-dark text-sm font-normal leading-normal">Explore Bananeiras</p>
+</div>
+</div>
+<div class="px-0 py-3">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-text-muted-light dark:text-text-muted-dark flex bg-background-light dark:bg-background-dark items-center justify-center pl-4 rounded-l-lg border-y border-l border-black/10 dark:border-white/10">
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-text-light dark:text-text-dark focus:outline-0 focus:ring-2 focus:ring-inset focus:ring-primary/50 border-y border-r border-black/10 dark:border-white/10 bg-background-light dark:bg-background-dark h-full placeholder:text-text-muted-light dark:placeholder:text-text-muted-dark px-4 text-base font-normal leading-normal" placeholder="Procure por um lugar específico..." value=""/>
+</div>
+</label>
+</div>
+</div>
+</div>
+<div class="flex-grow overflow-y-auto px-4">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-red-100/50 dark:bg-red-900/20 border-l-4 border-red-500">
+<span class="material-symbols-outlined text-red-700 dark:text-red-400">account_balance</span>
+<p class="text-red-800 dark:text-red-300 text-sm font-medium leading-normal">História e Arquitetura</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-background-light dark:hover:bg-background-dark cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-green-700 dark:text-green-400">park</span>
+<p class="text-text-light dark:text-text-dark text-sm font-medium leading-normal">Natureza e Trilhas</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-background-light dark:hover:bg-background-dark cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-yellow-700 dark:text-yellow-400">cake</span>
+<p class="text-text-light dark:text-text-dark text-sm font-medium leading-normal">Eventos</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-background-light dark:hover:bg-background-dark cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-blue-700 dark:text-blue-400">church</span>
+<p class="text-text-light dark:text-text-dark text-sm font-medium leading-normal">Turismo Religioso</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-background-light dark:hover:bg-background-dark cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-orange-700 dark:text-orange-400">local_mall</span>
+<p class="text-text-light dark:text-text-dark text-sm font-medium leading-normal">Gastronomia e Artesanato</p>
+</div>
+</div>
+<div class="mt-4 border-t border-black/10 dark:border-white/10">
+<details class="flex flex-col border-b border-b-black/10 dark:border-b-white/10 py-2 group">
+<summary class="flex cursor-pointer items-center justify-between gap-6 py-2">
+<p class="text-text-light dark:text-text-dark text-sm font-medium leading-normal">Acessibilidade</p>
+<span class="material-symbols-outlined text-text-light dark:text-text-dark group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="text-text-muted-light dark:text-text-muted-dark text-sm font-normal leading-normal pb-2">Opções como 'Acessível para Cadeirantes' e 'Pet Friendly'.</p>
+</details>
+<details class="flex flex-col border-b border-b-black/10 dark:border-b-white/10 py-2 group">
+<summary class="flex cursor-pointer items-center justify-between gap-6 py-2">
+<p class="text-text-light dark:text-text-dark text-sm font-medium leading-normal">Dificuldade da Trilha</p>
+<span class="material-symbols-outlined text-text-light dark:text-text-dark group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="text-text-muted-light dark:text-text-muted-dark text-sm font-normal leading-normal pb-2">Filtre as trilhas por dificuldade: Fácil, Moderada ou Difícil.</p>
+</details>
+<details class="flex flex-col border-b border-b-black/10 dark:border-b-white/10 py-2 group">
+<summary class="flex cursor-pointer items-center justify-between gap-6 py-2">
+<p class="text-text-light dark:text-text-dark text-sm font-medium leading-normal">Duração da Visita</p>
+<span class="material-symbols-outlined text-text-light dark:text-text-dark group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="text-text-muted-light dark:text-text-muted-dark text-sm font-normal leading-normal pb-2">Filtre por tempo estimado: <1 hora, 1-3 horas, >3 horas.</p>
+</details>
+</div>
+<div class="mt-4 flex flex-col gap-2 pb-4">
+<div class="flex items-center gap-4 bg-background-light dark:bg-background-dark px-4 py-3 rounded-lg border border-black/10 dark:border-white/10 justify-between cursor-pointer">
+<div class="flex items-center gap-4 overflow-hidden">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-14 flex-shrink-0" data-alt="Photo of Engenho Goiamunduba, a historical sugar mill." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB5pAnSRphdji0YEkLeJIdBFaF_lDlYa19J_tH-VoOeH8GQwBfXopTpw9ASyFl3YiE0_riJ4YLAG3qwA3W71JdMzhH8KoY3auduG4OhxUT_BADU1Kl553BxE04YAnCj0ntkEPAOIUU94s5DOqqErmr_LEUVjjuMvkUiWeq-UZzeYAY2oi2VW74czCeiOyoXRXvZCTOyN0CKs_eb104s6YD7k8HGKXFeUK0wbgzdlSxHEUftdbqvfYs2lGlTeodKQgcJvUl67sucgzy2");'></div>
+<div class="flex flex-col justify-center overflow-hidden">
+<p class="text-text-light dark:text-text-dark text-base font-medium leading-normal truncate">Engenho Goiamunduba</p>
+<p class="text-red-600 dark:text-red-400 text-sm font-normal leading-normal truncate">História e Arquitetura</p>
+</div>
+</div>
+<div class="shrink-0">
+<span class="material-symbols-outlined text-text-light dark:text-text-dark">chevron_right</span>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-card-light dark:bg-card-dark px-4 py-3 rounded-lg border border-transparent dark:border-transparent hover:bg-background-light dark:hover:bg-background-dark justify-between cursor-pointer">
+<div class="flex items-center gap-4 overflow-hidden">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-14 flex-shrink-0" data-alt="Photo of Túnel da Viração, a lush green tunnel." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDtOYeHnFiC3LMu9QUk9oe107QMrpMa-sY3vsFx2Vzan_AHBkw3Oc9dI94B0na7AEQMGyN3s0Us-iqga4IWQuv1MFSsMaeyiLhq1qx3hOTkGxNfvhxKqqdyY4GAYD-VoDhlrYLjr6SGBD25HeXrfG-EGnoMpZ96tMgL_NORek8PKC8s2hW_5x43x48tiBZOAzOjKmrz-HU8rVHlBGBZGElszuJjTBwXSKpAuSkJZg9IMFp0q9ED6F0laGcrwU8NpqSII5_f97lsfMvW");'></div>
+<div class="flex flex-col justify-center overflow-hidden">
+<p class="text-text-light dark:text-text-dark text-base font-medium leading-normal truncate">Túnel da Viração</p>
+<p class="text-green-600 dark:text-green-400 text-sm font-normal leading-normal truncate">Natureza e Trilhas</p>
+</div>
+</div>
+<div class="shrink-0">
+<span class="material-symbols-outlined text-text-light dark:text-text-dark">chevron_right</span>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-card-light dark:bg-card-dark px-4 py-3 rounded-lg border border-transparent dark:border-transparent hover:bg-background-light dark:hover:bg-background-dark justify-between cursor-pointer">
+<div class="flex items-center gap-4 overflow-hidden">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-14 flex-shrink-0" data-alt="Photo of Igreja Matriz de Nossa Senhora do Livramento" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDOrbiKWAY_Vs-xrnthtWMAwkp2hpdeASZ4_tU8pfXnj1ErAqqTHHISkYrA2zlbWgf96fV1pnVndaF547gekktxJf98NB9ych5rOcipTAgHSLOqzwC3HIybGujIqeZABz3Etm9eL9e8HOg2U-vEupreQp7LxeffyoF7bVTYZGbnnyPafLXAXZkI7XpLBI5bne5XKpxgfSgoLjJj_PsqoP8uxGjI8HDnMarVLHAlWEwX4DOSRxkWYXV32pbsVCulWOWcscjJIjQlSF6m");'></div>
+<div class="flex flex-col justify-center overflow-hidden">
+<p class="text-text-light dark:text-text-dark text-base font-medium leading-normal truncate">Igreja Matriz</p>
+<p class="text-blue-600 dark:text-blue-400 text-sm font-normal leading-normal truncate">Turismo Religioso</p>
+</div>
+</div>
+<div class="shrink-0">
+<span class="material-symbols-outlined text-text-light dark:text-text-dark">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<section class="flex-1 bg-gray-200 dark:bg-gray-900 relative">
+<div class="absolute inset-0 bg-cover bg-center" data-location="Bananeiras, Paraíba, Brazil" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD3DGo7OgKt3TS8sTaSlz0rZ8Nu4NevF-oVvfQOzrIpW6SJGXqlXMn2sBAka_4ak5ewLsaFSy2AchE_S-w02pOGEaegd4sA_1_KvGHlvB3yMhU23tZwKzeIehvUMXfdvP96L4NjtkA_BhzXllT-5wFkUTaJQ36783_VVd6Vgp1mBkt4bTrUeAXRkphajTx3xo9lxiyxBY9RA4D1-refISW-l03S9_iZfismK--WFctiKE2y3lkcVCjkVPZW5j459aEIjrkBMortdtrf'); filter: grayscale(0.5) contrast(0.8) brightness(0.9);"></div>
+<div class="absolute inset-0 bg-background-dark/10"></div>
+<div class="absolute top-4 right-4 flex flex-col gap-2 z-10">
+<button class="bg-card-light dark:bg-card-dark p-2 rounded-lg shadow-md hover:bg-background-light dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-text-light dark:text-text-dark">add</span>
+</button>
+<button class="bg-card-light dark:bg-card-dark p-2 rounded-lg shadow-md hover:bg-background-light dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-text-light dark:text-text-dark">remove</span>
+</button>
+<button class="bg-card-light dark:bg-card-dark p-2 rounded-lg shadow-md hover:bg-background-light dark:hover:bg-gray-700 mt-2">
+<span class="material-symbols-outlined text-text-light dark:text-text-dark">my_location</span>
+</button>
+<button class="bg-card-light dark:bg-card-dark p-2 rounded-lg shadow-md hover:bg-background-light dark:hover:bg-gray-700 mt-2 flex items-center gap-1.5 text-sm">
+<span class="material-symbols-outlined text-text-light dark:text-text-dark text-base">cloud_off</span>
+<span class="text-text-light dark:text-text-dark text-xs font-medium">Offline</span>
+</button>
+</div>
+<div class="absolute" style="top: 30%; left: 45%;">
+<div class="relative group">
+<div class="absolute -inset-2 bg-red-500 rounded-full animate-ping opacity-50"></div>
+<div class="relative z-10 bg-red-500 text-white rounded-full p-2 shadow-lg cursor-pointer">
+<span class="material-symbols-outlined">account_balance</span>
+</div>
+</div>
+</div>
+<div class="absolute" style="top: 55%; left: 60%;">
+<div class="bg-green-600 text-white rounded-full p-2 shadow-lg cursor-pointer">
+<span class="material-symbols-outlined">park</span>
+</div>
+</div>
+<div class="absolute" style="top: 40%; left: 75%;">
+<div class="bg-blue-600 text-white rounded-full p-2 shadow-lg cursor-pointer">
+<span class="material-symbols-outlined">church</span>
+</div>
+</div>
+<div class="absolute" style="top: 65%; left: 35%;">
+<div class="bg-orange-600 text-white rounded-full p-2 shadow-lg cursor-pointer">
+<span class="material-symbols-outlined">local_mall</span>
+</div>
+</div>
+<div class="absolute left-1/2 -translate-x-1/2 bottom-5 w-full max-w-sm bg-card-light dark:bg-card-dark rounded-xl shadow-2xl overflow-hidden z-10 flex flex-col">
+<div class="h-40 bg-cover bg-center" data-alt="Photo of Engenho Goiamunduba sugar mill estate" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCmrt4HNGxQTgQB-qcvKuZ5EWIXxgL3xXD20nMBoarazEHWp9tF9ox-X-LV6n57vqpsZxIBtuqgT1nC1d9boPewMKX51MMwwZ6vHghCaWiQCC63g4Ax87giupmaFQMUxcx4t_hfvcMdKsh_e4tUc4n0gSdOIBkImLrDKPDvZAFBMmKYJtw0SdE3oMn_t3oKd-C-CK_V7VvvUd14h_KS1d23tC8mO5wrbYpCBSReWRz7w8pXCKApMhiswhwHjpCylcg7ngG1xigmc3Hg');"></div>
+<div class="p-4 flex flex-col gap-3">
+<div>
+<p class="text-red-600 dark:text-red-400 text-xs font-bold uppercase tracking-wider font-display">História e Arquitetura</p>
+<h3 class="text-text-light dark:text-text-dark text-xl font-serif font-bold">Engenho Goiamunduba</h3>
+<p class="text-text-muted-light dark:text-text-muted-dark text-sm mt-1">Um dos mais importantes engenhos da região, preservando a história dos ciclos do café e da cana-de-açúcar.</p>
+</div>
+<div class="flex items-center gap-4 text-text-muted-light dark:text-text-muted-dark">
+<span class="material-symbols-outlined" title="Acessível para Cadeirantes">accessible</span>
+<span class="material-symbols-outlined" title="Audioguia disponível">headphones</span>
+<span class="material-symbols-outlined text-primary" title="Bem Avaliado">star</span>
+</div>
+<div class="flex gap-2 mt-2">
+<button class="flex-1 flex min-w-0 max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-background-dark text-sm font-bold leading-normal tracking-[0.015em] gap-2">
+<span class="material-symbols-outlined text-base">near_me</span>
+<span class="truncate">Rotas</span>
+</button>
+<button class="flex-1 flex min-w-0 max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-background-light dark:bg-gray-700 text-text-light dark:text-text-dark text-sm font-bold leading-normal tracking-[0.015em] gap-2">
+<span class="material-symbols-outlined text-base">info</span>
+<span class="truncate">Ver Detalhes</span>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-background-light dark:bg-gray-700 text-text-light dark:text-text-dark gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5">
+<span class="material-symbols-outlined text-base">favorite_border</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body>
+</html>

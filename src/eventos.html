@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bananeiras Tour - Eventos e Calendário Cultural</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&amp;family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#E8B965", // Historical Golden
+              "background-light": "#f6f8f6",
+              "background-dark": "#102216",
+              "card-light": "#ffffff",
+              "card-dark": "#1A2E22",
+              "text-light": "#111813",
+              "text-dark": "#E0E8E3",
+              "text-muted-light": "#4A6B5D", // Natural Green
+              "text-muted-dark": "#A3B8A8",
+              "accent-green": "#4A6B5D",
+              "accent-blue": "#6C8CA3",
+              "accent-earth": "#D9C5B2",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"],
+              "serif": ["Cormorant Garamond", "serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+<div class="relative flex min-h-screen w-full flex-col">
+<header class="sticky top-0 z-50 w-full border-b border-solid border-black/10 dark:border-white/10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+<div class="container mx-auto px-4">
+<div class="flex h-16 items-center justify-between whitespace-nowrap">
+<a class="flex items-center gap-3 text-text-light dark:text-text-dark" href="#">
+<div class="h-8 w-8 text-accent-green">
+<svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.8261 17.4264C16.7203 18.1174 20.2244 18.5217 24 18.5217C27.7756 18.5217 31.2797 18.1174 34.1739 17.4264C36.9144 16.7722 39.9967 15.2331 41.3563 14.1648L24.8486 40.6391C24.4571 41.267 23.5429 41.267 23.1514 40.6391L6.64374 14.1648C8.00331 15.2331 11.0856 16.7722 13.8261 17.4264Z"></path>
+<path clip-rule="evenodd" d="M39.998 12.236C39.9944 12.2537 39.9875 12.2845 39.9748 12.3294C39.9436 12.4399 39.8949 12.5741 39.8346 12.7175C39.8168 12.7597 39.7989 12.8007 39.7813 12.8398C38.5103 13.7113 35.9788 14.9393 33.7095 15.4811C30.9875 16.131 27.6413 16.5217 24 16.5217C20.3587 16.5217 17.0125 16.131 14.2905 15.4811C12.0012 14.9346 9.44505 13.6897 8.18538 12.8168C8.17384 12.7925 8.16216 12.767 8.15052 12.7408C8.09919 12.6249 8.05721 12.5114 8.02977 12.411C8.00356 12.3152 8.00039 12.2667 8.00004 12.2612C8.00004 12.261 8 12.2607 8.00004 12.2612C8.00004 12.2359 8.0104 11.9233 8.68485 11.3686C9.34546 10.8254 10.4222 10.2469 11.9291 9.72276C14.9242 8.68098 19.1919 8 24 8C28.8081 8 33.0758 8.68098 36.0709 9.72276C37.5778 10.2469 38.6545 10.8254 39.3151 11.3686C39.9006 11.8501 39.9857 12.1489 39.998 12.236ZM4.95178 15.2312L21.4543 41.6973C22.6288 43.5809 25.3712 43.5809 26.5457 41.6973L43.0534 15.223C43.0709 15.1948 43.0878 15.1662 43.104 15.1371L41.3563 14.1648C43.104 15.1371 43.1038 15.1374 43.104 15.1371L43.1051 15.135L43.1065 15.1325L43.1101 15.1261L43.1199 15.1082C43.1276 15.094 43.1377 15.0754 43.1497 15.0527C43.1738 15.0075 43.2062 14.9455 43.244 14.8701C43.319 14.7208 43.4196 14.511 43.5217 14.2683C43.6901 13.8679 44 13.0689 44 12.2609C44 10.5573 43.003 9.22254 41.8558 8.2791C40.6947 7.32427 39.1354 6.55361 37.385 5.94477C33.8654 4.72057 29.133 4 24 4C18.867 4 14.1346 4.72057 10.615 5.94478C8.86463 6.55361 7.30529 7.32428 6.14419 8.27911C4.99695 9.22255 3.99999 10.5573 3.99999 12.2609C3.99999 13.1275 4.29264 13.9078 4.49321 14.3607C4.60375 14.6102 4.71348 14.8196 4.79687 14.9689C4.83898 15.0444 4.87547 15.1065 4.9035 15.1529C4.91754 15.1762 4.92954 15.1957 4.93916 15.2111L4.94662 15.223L4.95178 15.2312ZM35.9868 18.996L24 38.22L12.0131 18.996C12.4661 19.1391 12.9179 19.2658 13.3617 19.3718C16.4281 20.1039 20.0901 20.5217 24 20.5217C27.9099 20.5217 31.5719 20.1039 34.6383 19.3718C35.082 19.2658 35.5339 19.1391 35.9868 18.996Z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<span class="text-xl font-bold">Bananeiras Tour</span>
+</a>
+<nav class="hidden items-center gap-6 lg:flex">
+<a class="text-sm font-medium hover:text-primary" href="../index.html">Home</a>
+<a class="text-sm font-medium hover:text-primary" href="./historia.html">História</a>
+<a class="text-sm font-medium hover:text-primary" href="./mapa.html">Mapa</a>
+ <a class="text-sm font-medium hover:text-primary text-text-muted-light dark:text-text-muted-dark" href="./pontos.html">Atrações</a>
+<a class="text-sm font-medium hover:text-primary" href="./roteiro.html">Roteiros</a>
+<a class="text-sm font-medium text-primary" href="./eventos.html">Eventos</a>
+<a class="text-sm font-medium hover:text-primary" href="#">Guia Prático</a>
+<a class="text-sm font-medium hover:text-primary" href="#">Contato</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="hidden min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-background-dark text-sm font-bold leading-normal tracking-wide sm:flex">
+<span class="truncate">Login</span>
+</button>
+<button class="flex h-10 w-10 items-center justify-center rounded-lg lg:hidden">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-grow">
+<div class="container mx-auto px-4 py-8 md:py-12">
+<section class="mb-12">
+<div class="relative flex min-h-[480px] flex-col items-center justify-center gap-6 rounded-xl bg-cover bg-center bg-no-repeat p-4 text-center" data-alt="A vibrant night scene of a Brazilian June festival with colorful flags and people dancing." style='background-image: linear-gradient(rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.5) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAp8UNSDaLKpIL4qWjhZFszBnOrYlkD_HSkLWKD6ZG0aU-_w2g_qw47B1lD44-OIEW4AjuxhQj6O5jQMSxA6S6yOGW2Tv3_-tFnTExuznzo765hLAJnCbUXwBspaC-nzz-_XufCwohDTFu4QOKUKlrZlmZhMYyoxHYW4_dozr_xe3Nfhqspmlu9skW83YoFdHEDhAKnFs9wz4wr47RE1NgCvlXQQrygSsv6aGU8a6BuWMCSf_Sx4ueL4hkQ7JqyD7T7KS4iSaIeIk_T");'>
+<div class="flex flex-col gap-4">
+<h1 class="font-serif text-5xl font-bold leading-tight text-white md:text-6xl lg:text-7xl">Viva o São João em Bananeiras</h1>
+<h2 class="text-base font-normal leading-normal text-white md:text-lg">Participe da celebração de 15 a 24 de junho. Música, comida e tradição esperam por você!</h2>
+</div>
+<button class="flex h-12 min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-primary px-5 text-base font-bold leading-normal tracking-wide text-background-dark shadow-lg transition-transform hover:scale-105">
+<span class="truncate">Ver Programação Completa</span>
+</button>
+</div>
+</section>
+<section class="mb-12 space-y-4">
+<div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+<label class="col-span-1 lg:col-span-2">
+<div class="flex h-12 w-full flex-1 items-stretch rounded-lg">
+<div class="flex items-center justify-center rounded-l-lg border-r-0 bg-card-light dark:bg-card-dark pl-4 text-text-muted-light dark:text-text-muted-dark">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input h-full w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg border-none bg-card-light dark:bg-card-dark px-4 text-base font-normal leading-normal text-text-light dark:text-text-dark placeholder:text-text-muted-light dark:placeholder:text-text-muted-dark focus:outline-none focus:ring-2 focus:ring-primary/50" placeholder="Buscar por eventos..." value=""/>
+</div>
+</label>
+<button class="flex h-12 w-full items-center justify-center gap-x-2 rounded-lg bg-accent-blue/10 dark:bg-accent-blue/20 text-accent-blue">
+<span class="material-symbols-outlined">calendar_view_month</span>
+<p class="text-sm font-medium">Mudar para Visualização de Calendário</p>
+</button>
+</div>
+<div class="flex flex-wrap gap-3">
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-accent-earth/40 dark:bg-accent-earth/20 pl-4 pr-3 text-text-light dark:text-text-dark">
+<p class="text-sm font-medium">Categoria</p>
+<span class="material-symbols-outlined text-xl">arrow_drop_down</span>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-accent-earth/40 dark:bg-accent-earth/20 pl-4 pr-3 text-text-light dark:text-text-dark">
+<p class="text-sm font-medium">Período</p>
+<span class="material-symbols-outlined text-xl">arrow_drop_down</span>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-accent-green/20 dark:bg-accent-green/30 pl-4 pr-4 text-text-light dark:text-text-dark">
+<p class="text-sm font-medium leading-normal">Grandes Festivais</p>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-background-light dark:bg-card-dark pl-4 pr-4 text-text-light dark:text-text-dark border border-black/10 dark:border-white/10">
+<p class="text-sm font-medium leading-normal">Eventos Comunitários</p>
+</button>
+</div>
+</section>
+<section>
+<h2 class="font-serif text-3xl font-bold leading-tight tracking-tight text-text-light dark:text-text-dark px-0 pb-6 pt-5">Próximos Eventos</h2>
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+<div class="flex flex-col overflow-hidden rounded-xl bg-card-light dark:bg-card-dark shadow-md transition-shadow hover:shadow-xl">
+<div class="relative">
+<img class="h-48 w-full object-cover" data-alt="A winding road through a foggy, lush green mountain range." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDO0yz6AdutN9EBfdgESbOqssl0fXmMUWjXhEuRKKsrn_fRz5Q5wUOK-hUrI819pr83_VKd4s96Oc3Bxrm-iJcsu4afS35g3X_QeZPH5m8wco9KrF1as2567MAXoMbKfaldSBwvpsNk8X82JRt3rWlp7EfSqRkv4p3XBR_KUOEKJ80KZhWU3Am6naaA3ZoRgBSJUfqhqbXohTG2FR7Dp87WkhsBUENwTitABrIF0D99wJTOR_btozk64pxHBSudtPtJmN0_dy8GFgXh"/>
+<div class="absolute right-3 top-3 flex gap-2">
+<button class="flex h-9 w-9 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur-sm transition-colors hover:bg-primary hover:text-background-dark">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col p-5">
+<p class="mb-1 text-sm font-medium text-accent-blue">05 Ago - 09 Set</p>
+<h3 class="mb-2 text-xl font-bold text-text-light dark:text-text-dark">Caminhos do Frio</h3>
+<p class="mb-4 text-sm text-text-muted-light dark:text-text-muted-dark flex-grow">Uma rota cultural pela região do Brejo, com música, gastronomia e artesanato local no clima frio da serra.</p>
+<div class="flex flex-wrap gap-2">
+<span class="rounded-full bg-accent-green/10 dark:bg-accent-green/20 px-3 py-1 text-xs font-semibold text-accent-green">Música</span>
+<span class="rounded-full bg-accent-green/10 dark:bg-accent-green/20 px-3 py-1 text-xs font-semibold text-accent-green">Gastronomia</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col overflow-hidden rounded-xl bg-card-light dark:bg-card-dark shadow-md transition-shadow hover:shadow-xl">
+<div class="relative">
+<img class="h-48 w-full object-cover" data-alt="Close-up of a person's hands holding a rustic wooden cross." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8SUEGxSKWJF821uSLIs9v8AGpNy2iSmAv-ZjpxuvIfz5O2kWsBD9T6st4FMMxlLaGPeBWfl-MfwYjgfr-7S8FW7rQ66MYXPkseeqxFflK1o8Vw6OJeY4pvux3f58DEiLhT8i8CC6KYxupMmlYn-vQts5HM-98-6IHdaiJbTN3bbmHhh9Jy_K1hLC9g3hIm_ddDIgekeNcFSk6iwCRIrJt-SKLj8EtYOvqd4EemsshNZaEfVuKPM4AqLzmE4uDiwqAcr8r2FQt9RKh"/>
+<div class="absolute right-3 top-3 flex gap-2">
+<button class="flex h-9 w-9 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur-sm transition-colors hover:bg-primary hover:text-background-dark">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col p-5">
+<p class="mb-1 text-sm font-medium text-accent-blue">24 Mar - 31 Mar</p>
+<h3 class="mb-2 text-xl font-bold text-text-light dark:text-text-dark">Páscoa da Serra</h3>
+<p class="mb-4 text-sm text-text-muted-light dark:text-text-muted-dark flex-grow">Uma semana de celebrações religiosas e culturais para a Páscoa, com procissões, música sacra e tradições locais.</p>
+<div class="flex flex-wrap gap-2">
+<span class="rounded-full bg-accent-blue/10 dark:bg-accent-blue/20 px-3 py-1 text-xs font-semibold text-accent-blue">Religioso</span>
+<span class="rounded-full bg-accent-blue/10 dark:bg-accent-blue/20 px-3 py-1 text-xs font-semibold text-accent-blue">Comunitário</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col overflow-hidden rounded-xl bg-card-light dark:bg-card-dark shadow-md transition-shadow hover:shadow-xl">
+<div class="relative">
+<img class="h-48 w-full object-cover" data-alt="A colorful Christmas market stall with glowing lights and festive decorations." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAs6uNxvqqrfnYxG7wx4leN_z2I1-F91WtBDGmQYGpS2WA8bnk8gCqojLg6j8m3ozndwE-6WRz156ZfEU5oGIkbYlrYeEESz1PXmHZv6KfqyMEuwBkPpy6fIpXWNUo0qanv2TL7d25PNN8t-O_R8RueB1jZsE4IV4UgyffJQSZvQSokPbQcdZK3ULEDxAImHYqDWvoMd2oLTiW-yOODcGqCA5QqKuAMIoRBAhFXs76gCqRHVpuvGapMSNuzioGnGNG9LHNmdT-8pXG0"/>
+<div class="absolute right-3 top-3 flex gap-2">
+<button class="flex h-9 w-9 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur-sm transition-colors hover:bg-primary hover:text-background-dark">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col p-5">
+<p class="mb-1 text-sm font-medium text-accent-blue">01 Dez - 31 Dez</p>
+<h3 class="mb-2 text-xl font-bold text-text-light dark:text-text-dark">Natal Luzes da Serra</h3>
+<p class="mb-4 text-sm text-text-muted-light dark:text-text-muted-dark flex-grow">A cidade se transforma com luzes de Natal deslumbrantes, desfiles e apresentações festivas durante todo o mês de dezembro.</p>
+<div class="flex flex-wrap gap-2">
+<span class="rounded-full bg-primary/20 px-3 py-1 text-xs font-semibold text-amber-800 dark:text-primary">Feriado</span>
+<span class="rounded-full bg-primary/20 px-3 py-1 text-xs font-semibold text-amber-800 dark:text-primary">Família</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col overflow-hidden rounded-xl bg-card-light dark:bg-card-dark shadow-md transition-shadow hover:shadow-xl">
+<div class="relative">
+<img class="h-48 w-full object-cover" data-alt="A farmers market stall with fresh organic vegetables in woven baskets." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn77i4hJgrBwKma5DF7arvIKtkTC1qS5AWOGb54L5vSXhYeAQ-GBU_5ocNPFDHeja3he0f8X-j-wxIspkNz3UeKPIsEscPZIV_6EL9ZFIsE0FE6HCK8QFNuW50LyP9DdQ8Oeaw6AvvvKLPsX9pTQLgQI1GyYVN0gmBfaNm81ImR9MjgahR2ukIiNtB9hOmBU7QhCgLDj8tuPfev-L1IY_Bujjbo6YpVPEF0L7pIJhOODOSaWahAftKvowE1zGQKkwc8vgLdvBTcLVF"/>
+<div class="absolute right-3 top-3 flex gap-2">
+<button class="flex h-9 w-9 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur-sm transition-colors hover:bg-primary hover:text-background-dark">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col p-5">
+<p class="mb-1 text-sm font-medium text-accent-blue">Sábados, 8h</p>
+<h3 class="mb-2 text-xl font-bold text-text-light dark:text-text-dark">Feira de Artesanato Local</h3>
+<p class="mb-4 text-sm text-text-muted-light dark:text-text-muted-dark flex-grow">Descubra artesanato único e feito à mão por artesãos locais no mercado semanal na praça principal.</p>
+<div class="flex flex-wrap gap-2">
+<span class="rounded-full bg-accent-earth/40 dark:bg-accent-earth/20 px-3 py-1 text-xs font-semibold text-amber-900 dark:text-accent-earth">Artesanato</span>
+<span class="rounded-full bg-accent-earth/40 dark:bg-accent-earth/20 px-3 py-1 text-xs font-semibold text-amber-900 dark:text-accent-earth">Feira</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col overflow-hidden rounded-xl bg-card-light dark:bg-card-dark shadow-md transition-shadow hover:shadow-xl">
+<div class="relative">
+<img class="h-48 w-full object-cover" data-alt="A beautiful spread of flowers and plants in a greenhouse." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_wduy3GUX0ylk-RrnjU1Bq5RK3d7MHdHeaBcKt3jTGPOer_ZJF7NFgky7vGm5wzyMsnroJ6ofEZRpqWrVyGSX7K_qydlhgdnm3nyWGmHTgYys5KVm2S2UvoZktjIO4JBeKhS1ob9uaCgN-xA53tbmzJhsrWOpr-KAYmWLew3NWN85F6gdn7R9Y6y0eS0Sz0arxKYnuJZ1Nrrh4L6oH1JY3XF_H7c822LuaMPmGA90hqNLK9pVC3fPqbEENbMgs50rdOn-UBdvvKV0"/>
+<div class="absolute right-3 top-3 flex gap-2">
+<button class="flex h-9 w-9 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur-sm transition-colors hover:bg-primary hover:text-background-dark">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col p-5">
+<p class="mb-1 text-sm font-medium text-accent-blue">12 Out - 20 Out</p>
+<h3 class="mb-2 text-xl font-bold text-text-light dark:text-text-dark">Rota das Flores</h3>
+<p class="mb-4 text-sm text-text-muted-light dark:text-text-muted-dark flex-grow">Celebre a primavera com exposições da flora local, oficinas de jardinagem e ruas lindamente decoradas.</p>
+<div class="flex flex-wrap gap-2">
+<span class="rounded-full bg-accent-green/10 dark:bg-accent-green/20 px-3 py-1 text-xs font-semibold text-accent-green">Natureza</span>
+<span class="rounded-full bg-accent-green/10 dark:bg-accent-green/20 px-3 py-1 text-xs font-semibold text-accent-green">Exposição</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col overflow-hidden rounded-xl bg-card-light dark:bg-card-dark shadow-md transition-shadow hover:shadow-xl">
+<div class="relative">
+<img class="h-48 w-full object-cover" data-alt="A close-up shot of a steaming hot cup of coffee with roasted beans scattered around." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDqF3SSQ4WvGCx6vT-tV55GmvLrageH6d5DDuNdkooZsV9Ibgk7sSbps7wzv618_AvB6EmrEAqFWwB_ze-rSfBjb1ZV0nWyGU8j4FPkkwGNUcxvHapdgEAY36bF4BP32AfxrQ1zqAPR5TUeX7uFbs_ua-xKANPc7zFl3fzaw1ELcOak2_15i8QvVqOt3C5p6P_Ex0ai8z0YtK12DfxW-FXqQba2GQcPu8PfPw4L1_udJ7PNHVSNvVCmCHcqWIs4jh8XUozKcnXTHyP"/>
+<div class="absolute right-3 top-3 flex gap-2">
+<button class="flex h-9 w-9 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur-sm transition-colors hover:bg-primary hover:text-background-dark">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col p-5">
+<p class="mb-1 text-sm font-medium text-accent-blue">15 Set</p>
+<h3 class="mb-2 text-xl font-bold text-text-light dark:text-text-dark">Festival do Café</h3>
+<p class="mb-4 text-sm text-text-muted-light dark:text-text-muted-dark flex-grow">Celebre a rica herança cafeeira da região com degustações, oficinas e passeios por fazendas de café históricas.</p>
+<div class="flex flex-wrap gap-2">
+<span class="rounded-full bg-accent-earth/40 dark:bg-accent-earth/20 px-3 py-1 text-xs font-semibold text-amber-900 dark:text-accent-earth">Gastronomia</span>
+<span class="rounded-full bg-accent-earth/40 dark:bg-accent-earth/20 px-3 py-1 text-xs font-semibold text-amber-900 dark:text-accent-earth">História</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+
+</body></html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Roteiros em Bananeiras - Guia Turístico Digital Interativo</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+</style>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#E8B965", 
+            "background-light": "#f6f8f6",
+            "background-dark": "#102216",
+            "card-light": "#ffffff",
+            "card-dark": "#1A2E22",
+            "text-light": "#111813",
+            "text-dark": "#E0E8E3",
+            "text-muted-light": "#4A6B5D",
+            "text-muted-dark": "#A3B8A8",
+            "accent-green": "#4A6B5D",
+            "accent-blue": "#6C8CA3",
+            "accent-earth": "#D9C5B2",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"],
+            "serif": ["Cormorant Garamond", "serif"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+</script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+<div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<header class="sticky top-0 z-50 w-full border-b border-solid border-black/10 dark:border-white/10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+    <div class="container mx-auto px-4">
+    <div class="flex h-16 items-center justify-between whitespace-nowrap">
+    <a class="flex items-center gap-3 text-text-light dark:text-text-dark" href="#">
+    <div class="h-8 w-8 text-primary">
+    <svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+    <path d="M13.8261 17.4264C16.7203 18.1174 20.2244 18.5217 24 18.5217C27.7756 18.5217 31.2797 18.1174 34.1739 17.4264C36.9144 16.7722 39.9967 15.2331 41.3563 14.1648L24.8486 40.6391C24.4571 41.267 23.5429 41.267 23.1514 40.6391L6.64374 14.1648C8.00331 15.2331 11.0856 16.7722 13.8261 17.4264Z"></path>
+    <path clip-rule="evenodd" d="M39.998 12.236C39.9944 12.2537 39.9875 12.2845 39.9748 12.3294C39.9436 12.4399 39.8949 12.5741 39.8346 12.7175C39.8168 12.7597 39.7989 12.8007 39.7813 12.8398C38.5103 13.7113 35.9788 14.9393 33.7095 15.4811C30.9875 16.131 27.6413 16.5217 24 16.5217C20.3587 16.5217 17.0125 16.131 14.2905 15.4811C12.0012 14.9346 9.44505 13.6897 8.18538 12.8168C8.17384 12.7925 8.16216 12.767 8.15052 12.7408C8.09919 12.6249 8.05721 12.5114 8.02977 12.411C8.00356 12.3152 8.00039 12.2667 8.00004 12.2612C8.00004 12.261 8 12.2607 8.00004 12.2612C8.00004 12.2359 8.0104 11.9233 8.68485 11.3686C9.34546 10.8254 10.4222 10.2469 11.9291 9.72276C14.9242 8.68098 19.1919 8 24 8C28.8081 8 33.0758 8.68098 36.0709 9.72276C37.5778 10.2469 38.6545 10.8254 39.3151 11.3686C39.9006 11.8501 39.9857 12.1489 39.998 12.236ZM4.95178 15.2312L21.4543 41.6973C22.6288 43.5809 25.3712 43.5809 26.5457 41.6973L43.0534 15.223C43.0709 15.1948 43.0878 15.1662 43.104 15.1371L41.3563 14.1648C43.104 15.1371 43.1038 15.1374 43.104 15.1371L43.1051 15.135L43.1065 15.1325L43.1101 15.1261L43.1199 15.1082C43.1276 15.094 43.1377 15.0754 43.1497 15.0527C43.1738 15.0075 43.2062 14.9455 43.244 14.8701C43.319 14.7208 43.4196 14.511 43.5217 14.2683C43.6901 13.8679 44 13.0689 44 12.2609C44 10.5573 43.003 9.22254 41.8558 8.2791C40.6947 7.32427 39.1354 6.55361 37.385 5.94477C33.8654 4.72057 29.133 4 24 4C18.867 4 14.1346 4.72057 10.615 5.94478C8.86463 6.55361 7.30529 7.32428 6.14419 8.27911C4.99695 9.22255 3.99999 10.5573 3.99999 12.2609C3.99999 13.1275 4.29264 13.9078 4.49321 14.3607C4.60375 14.6102 4.71348 14.8196 4.79687 14.9689C4.83898 15.0444 4.87547 15.1065 4.9035 15.1529C4.91754 15.1762 4.92954 15.1957 4.93916 15.2111L4.94662 15.223L4.95178 15.2312ZM35.9868 18.996L24 38.22L12.0131 18.996C12.4661 19.1391 12.9179 19.2658 13.3617 19.3718C16.4281 20.1039 20.0901 20.5217 24 20.5217C27.9099 20.5217 31.5719 20.1039 34.6383 19.3718C35.082 19.2658 35.5339 19.1391 35.9868 18.996Z" fill-rule="evenodd"></path>
+    </svg>
+    </div>
+    <span class="text-xl font-bold">Bananeiras Tour</span>
+    </a>
+    <nav class="hidden items-center gap-6 lg:flex">
+    <a class="text-sm font-medium hover:text-primary text-text-muted-light dark:text-text-muted-dark" href="../index.html">Home</a>
+    <a class="text-sm font-medium hover:text-primary text-text-muted-light dark:text-text-muted-dark" href="./historia.html">História</a>
+    <a class="text-sm font-medium hover:text-primary text-text-muted-light dark:text-text-muted-dark" href="./mapa.html">Mapa</a>
+   <a class="text-sm font-medium hover:text-primary text-text-muted-light dark:text-text-muted-dark" href="./pontos.html">Atrações</a>
+    <a class="text-sm font-medium hover:text-primary text-primary" href="./roteiro.html">Roteiros</a>
+    <a class="text-sm font-medium hover:text-primary text-text-muted-light dark:text-text-muted-dark" href="./eventos.html">Eventos</a>
+    <a class="text-sm font-medium hover:text-primary text-text-muted-light dark:text-text-muted-dark" href="#">Guia Prático</a>
+    <a class="text-sm font-medium hover:text-primary text-text-muted-light dark:text-text-muted-dark" href="#">Contato</a>
+    </nav>
+    <div class="flex items-center gap-4">
+    <button class="hidden min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-background-dark text-sm font-bold leading-normal tracking-wide sm:flex">
+    <span class="truncate">Login</span>
+    </button>
+    <button class="flex h-10 w-10 items-center justify-center rounded-lg lg:hidden">
+    <span class="material-symbols-outlined text-3xl">menu</span>
+    </button>
+    </div>
+    </div>
+    </div>
+</header>
+<main class="flex flex-1 justify-center px-4 py-8 sm:px-6 md:px-10 lg:py-12">
+<div class="layout-content-container flex flex-col w-full max-w-6xl flex-1">
+<div class="flex flex-wrap justify-between gap-4 p-4">
+<div class="flex flex-col gap-2">
+<h1 class="text-text-light dark:text-text-dark text-4xl font-serif font-bold leading-tight tracking-tighter md:text-5xl">Roteiros em Bananeiras</h1>
+<p class="text-text-muted-light dark:text-text-muted-dark text-base font-normal leading-normal max-w-2xl">
+                            Descubra jornadas pré-selecionadas que revelam o melhor da nossa história, natureza e gastronomia. Encontre o roteiro perfeito para a sua aventura.
+                        </p>
+</div>
+</div>
+<div class="flex flex-col gap-4 p-4">
+<div class="flex flex-wrap items-center gap-2">
+<span class="text-sm font-semibold text-text-light dark:text-text-dark mr-2">Categorias:</span>
+<div class="flex h-9 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-full bg-primary px-4 text-background-dark shadow-sm">
+<p class="text-sm font-medium leading-normal">Todos</p>
+</div>
+<div class="flex h-9 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-full bg-accent-green/20 px-4 text-accent-green dark:text-accent-green">
+<p class="text-sm font-medium leading-normal">Histórico</p>
+</div>
+<div class="flex h-9 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-full bg-accent-green/20 px-4 text-accent-green dark:text-accent-green">
+<p class="text-sm font-medium leading-normal">Natureza</p>
+</div>
+<div class="flex h-9 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-full bg-accent-green/20 px-4 text-accent-green dark:text-accent-green">
+<p class="text-sm font-medium leading-normal">Gastronômico</p>
+</div>
+<div class="flex h-9 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-full bg-accent-green/20 px-4 text-accent-green dark:text-accent-green">
+<p class="text-sm font-medium leading-normal">Família</p>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center gap-2">
+<span class="text-sm font-semibold text-text-light dark:text-text-dark mr-2">Duração:</span>
+<div class="flex h-11 w-full max-w-md items-center justify-center rounded-lg bg-card-light dark:bg-card-dark border border-black/10 dark:border-white/10 p-1">
+<label class="flex h-full grow cursor-pointer items-center justify-center overflow-hidden rounded-md px-2 text-text-muted-light has-[:checked]:bg-background-light has-[:checked]:text-text-light has-[:checked]:shadow-sm dark:text-text-muted-dark dark:has-[:checked]:bg-background-dark dark:has-[:checked]:text-text-dark">
+<span class="truncate text-sm font-medium">Todos</span>
+<input checked="" class="invisible w-0" name="duration-filter" type="radio" value="Todos"/>
+</label>
+<label class="flex h-full grow cursor-pointer items-center justify-center overflow-hidden rounded-md px-2 text-text-muted-light has-[:checked]:bg-background-light has-[:checked]:text-text-light has-[:checked]:shadow-sm dark:text-text-muted-dark dark:has-[:checked]:bg-background-dark dark:has-[:checked]:text-text-dark">
+<span class="truncate text-sm font-medium">Até 2h</span>
+<input class="invisible w-0" name="duration-filter" type="radio" value="Até 2h"/>
+</label>
+<label class="flex h-full grow cursor-pointer items-center justify-center overflow-hidden rounded-md px-2 text-text-muted-light has-[:checked]:bg-background-light has-[:checked]:text-text-light has-[:checked]:shadow-sm dark:text-text-muted-dark dark:has-[:checked]:bg-background-dark dark:has-[:checked]:text-text-dark">
+<span class="truncate text-sm font-medium">Até 4h</span>
+<input class="invisible w-0" name="duration-filter" type="radio" value="Até 4h"/>
+</label>
+<label class="flex h-full grow cursor-pointer items-center justify-center overflow-hidden rounded-md px-2 text-text-muted-light has-[:checked]:bg-background-light has-[:checked]:text-text-light has-[:checked]:shadow-sm dark:text-text-muted-dark dark:has-[:checked]:bg-background-dark dark:has-[:checked]:text-text-dark">
+<span class="truncate text-sm font-medium">1 Dia+</span>
+<input class="invisible w-0" name="duration-filter" type="radio" value="1 Dia+"/>
+</label>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-6 p-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
+<div class="flex flex-col overflow-hidden rounded-xl bg-card-light dark:bg-card-dark shadow-md transition-transform duration-300 hover:scale-[1.02] hover:shadow-xl">
+<div class="relative">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="Old sugar mill machinery in Bananeiras" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAMNeac5NjsQ7JkVsCdPjILq3D73DWL3_9Kahpxy0WfAOGE7855OrYCg437n_gCTyxyA63YDOZpScLsHqC5YXl3-zAEIFocNHDT6vUailRdq8OX4yH61FDHQS-1L07150jWE0i9tcfHbKq3PX8W45TXlxSSAmNoAquLF75_rbGC6132ST9dqlAR9Vl3LmokhjZZL2YgXQHYo32TFPSDGih1iyepHH2CIcPgKL63hkptkGNrVWwsyXF6QmNLZMOgRV8i1X6K-1YzlvBd");'></div>
+<div class="absolute bottom-2 right-2 flex items-center gap-2">
+<span class="flex items-center gap-1 rounded-full bg-black/50 px-2 py-1 text-xs font-medium text-white backdrop-blur-sm"><span class="material-symbols-outlined text-sm">restaurant</span> Gastronômico</span>
+<span class="flex items-center gap-1 rounded-full bg-black/50 px-2 py-1 text-xs font-medium text-white backdrop-blur-sm"><span class="material-symbols-outlined text-sm">schedule</span> 4h</span>
+</div>
+</div>
+<div class="flex flex-col gap-3 p-5">
+<h3 class="text-xl font-bold text-text-light dark:text-text-dark font-serif">Caminho dos Engenhos</h3>
+<p class="text-sm font-normal leading-normal text-text-muted-light dark:text-text-muted-dark">Uma viagem pela história e tradição da cana-de-açúcar, com degustações e cultura local.</p>
+<button class="mt-2 flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-background-dark text-sm font-bold leading-normal transition-colors hover:bg-primary/90">
+<span class="truncate">Ver Roteiro</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col overflow-hidden rounded-xl bg-card-light dark:bg-card-dark shadow-md transition-transform duration-300 hover:scale-[1.02] hover:shadow-xl">
+<div class="relative">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="A scenic mountain trail in Bananeiras at sunrise" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBasXp4oZtbU3Xq0EDhjxs0ADOyDLtUWy-vAW6xQI4wJhcWDp2gA4uKqhm6ISa9q91BxpfohhOBFQey2WR33swnuSnqgeaPmf7Ms41MTdXjNVO8oG1Bo1Z50Qv-etGxkPB5rwiXzc5I5gd5Oq9-Sf3zfaqifLO74uB4hTZnLOG3gjYkuo8RM6HzpD5H-9DbCVbudGbBU_CykinEfYRFhRL221QHmYcmT09ar7ng_dsQqfLGHSPoHLS2U3VCH_R36tz8bYXb1-od4yjM");'></div>
+<div class="absolute bottom-2 right-2 flex items-center gap-2">
+<span class="flex items-center gap-1 rounded-full bg-black/50 px-2 py-1 text-xs font-medium text-white backdrop-blur-sm"><span class="material-symbols-outlined text-sm">hiking</span> Natureza</span>
+<span class="flex items-center gap-1 rounded-full bg-black/50 px-2 py-1 text-xs font-medium text-white backdrop-blur-sm"><span class="material-symbols-outlined text-sm">schedule</span> 2h</span>
+</div>
+</div>
+<div class="flex flex-col gap-3 p-5">
+<h3 class="text-xl font-bold text-text-light dark:text-text-dark font-serif">Trilhas da Serra</h3>
+<p class="text-sm font-normal leading-normal text-text-muted-light dark:text-text-muted-dark">Explore a beleza natural e as vistas panorâmicas de Bananeiras em trilhas revigorantes.</p>
+<button class="mt-2 flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-background-dark text-sm font-bold leading-normal transition-colors hover:bg-primary/90">
+<span class="truncate">Ver Roteiro</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col overflow-hidden rounded-xl bg-card-light dark:bg-card-dark shadow-md transition-transform duration-300 hover:scale-[1.02] hover:shadow-xl">
+<div class="relative">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="A historic, colorful mansion in the center of Bananeiras" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBhTbtbL0RF3U4_dyJIj8nsi-mawYSlwqCaHNaXTxfpdr8U1NsZK72qboyhVuwgLNu9mP9swWMAcRc8_pnIsAP1yfRGNiJpfnFWNvAqlfHfOS8AnuUagnWgC4ri1K_P3qgr8Knjfm9mFP7pBKvSZCFl8_hGhakNSKb_1TaBemnLBgwdYw_Ms00oRj3-q_I3cHxQ6uFd_wFQ_LopN-pnD3fbP_QaCmHl0HZT7bVK6rTdHb2toxD614-s1EaPQ7X2FOM06wNpd4C3Am8c");'></div>
+<div class="absolute bottom-2 right-2 flex items-center gap-2">
+<span class="flex items-center gap-1 rounded-full bg-black/50 px-2 py-1 text-xs font-medium text-white backdrop-blur-sm"><span class="material-symbols-outlined text-sm">account_balance</span> Histórico</span>
+<span class="flex items-center gap-1 rounded-full bg-black/50 px-2 py-1 text-xs font-medium text-white backdrop-blur-sm"><span class="material-symbols-outlined text-sm">schedule</span> 2h</span>
+</div>
+</div>
+<div class="flex flex-col gap-3 p-5">
+<h3 class="text-xl font-bold text-text-light dark:text-text-dark font-serif">Rota dos Casarões</h3>
+<p class="text-sm font-normal leading-normal text-text-muted-light dark:text-text-muted-dark">Descubra a arquitetura e as histórias fascinantes dos casarões centenários da cidade.</p>
+<button class="mt-2 flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-background-dark text-sm font-bold leading-normal transition-colors hover:bg-primary/90">
+<span class="truncate">Ver Roteiro</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col overflow-hidden rounded-xl bg-card-light dark:bg-card-dark shadow-md transition-transform duration-300 hover:scale-[1.02] hover:shadow-xl">
+<div class="relative">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="A table filled with local gastronomic delights from the Brejo region" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCMSdunP62IHoAVJeliopyvJDep6Gg3sIXYMONYkhsd6t3uoGrezqVsp5FbvwVkXgZeveN9rPpK_c_vpsCpCW9nx_Rj2TeCzo_5Th1becp3qlI-FSzscxMOLmNYkh57otZbHOA24qsSZs__u151PBMLcNqsj34ozvViUFouKwRCuseDupSJCWXFfTLL-y6kRvWoiVjmJ-JLAB22XT2ydRRHEvVLK3SNsyeihmSDV0Hmeyg_eauKj2jgswhPcWsjwyv4H0MlRe7P-LJ3");'></div>
+<div class="absolute bottom-2 right-2 flex items-center gap-2">
+<span class="flex items-center gap-1 rounded-full bg-black/50 px-2 py-1 text-xs font-medium text-white backdrop-blur-sm"><span class="material-symbols-outlined text-sm">restaurant</span> Gastronômico</span>
+<span class="flex items-center gap-1 rounded-full bg-black/50 px-2 py-1 text-xs font-medium text-white backdrop-blur-sm"><span class="material-symbols-outlined text-sm">schedule</span> 4h</span>
+</div>
+</div>
+<div class="flex flex-col gap-3 p-5">
+<h3 class="text-xl font-bold text-text-light dark:text-text-dark font-serif">Sabores do Brejo</h3>
+<p class="text-sm font-normal leading-normal text-text-muted-light dark:text-text-muted-dark">Delicie-se com os pratos e produtos típicos da nossa região em uma rota de sabores inesquecíveis.</p>
+<button class="mt-2 flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-background-dark text-sm font-bold leading-normal transition-colors hover:bg-primary/90">
+<span class="truncate">Ver Roteiro</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col overflow-hidden rounded-xl bg-card-light dark:bg-card-dark shadow-md transition-transform duration-300 hover:scale-[1.02] hover:shadow-xl">
+<div class="relative">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="A family enjoying a picnic in a park in Bananeiras" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCrd9M7g9_oP7cpAGr6XAh9bRfknGzyVvkMS5icfqJUDJf6uziyWMSjJcGK32MtHU6R84tys-6syQg21nrnKQ2LPmUm7NMiYhfmJQZgQaoYXFVOmHVa5Qur2Lr6v8xyLuI3jFsUgER5l-cKrt-QIOcagoT890iPunQG69IURB74F6Sfk0Kp2UMkZ4qaoMrrJ2Urz8h2WHNj5taO4Ph7qOIKAOhg9wUCMlYzfvgw9sjUUeRUPj6gWRTb9E2PuwFkpDDNDCaRZgyhmtmm");'></div>
+<div class="absolute bottom-2 right-2 flex items-center gap-2">
+<span class="flex items-center gap-1 rounded-full bg-black/50 px-2 py-1 text-xs font-medium text-white backdrop-blur-sm"><span class="material-symbols-outlined text-sm">family_restroom</span> Família</span>
+<span class="flex items-center gap-1 rounded-full bg-black/50 px-2 py-1 text-xs font-medium text-white backdrop-blur-sm"><span class="material-symbols-outlined text-sm">schedule</span> Dia todo</span>
+</div>
+</div>
+<div class="flex flex-col gap-3 p-5">
+<h3 class="text-xl font-bold text-text-light dark:text-text-dark font-serif">Aventura em Família</h3>
+<p class="text-sm font-normal leading-normal text-text-muted-light dark:text-text-muted-dark">Atividades divertidas e seguras para todas as idades, conectando pais e filhos com a natureza.</p>
+<button class="mt-2 flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-background-dark text-sm font-bold leading-normal transition-colors hover:bg-primary/90">
+<span class="truncate">Ver Roteiro</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col overflow-hidden rounded-xl bg-card-light dark:bg-card-dark shadow-md transition-transform duration-300 hover:scale-[1.02] hover:shadow-xl">
+<div class="relative">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="A close-up of native flora in the mountains of Bananeiras" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB-NFuuRu63DRGmL5YpWOzU_bobUtou64pXVPQ-zg_CujM-y6pKAtph_taUOVDoBtpH_GzLKmGTMv0oMMcfzLtKwNkYYiJka-eozcCNCNzUcpxkNkOglo5Y0OqmBX9w4I3QReyRPzoOvXiBg3xSrl4ux0ZelIGxTP7F_FlwydxlYm2WDP--FUUK5lHGvcIRwiKThTbtXdSOLiNGUruUeA5l-WWwYyTvZ1a4sd5j4ffYzQZM2yTYFSZlypPJ38nAtnlDyp__6dCqkDyt");'></div>
+<div class="absolute bottom-2 right-2 flex items-center gap-2">
+<span class="flex items-center gap-1 rounded-full bg-black/50 px-2 py-1 text-xs font-medium text-white backdrop-blur-sm"><span class="material-symbols-outlined text-sm">forest</span> Natureza</span>
+<span class="flex items-center gap-1 rounded-full bg-black/50 px-2 py-1 text-xs font-medium text-white backdrop-blur-sm"><span class="material-symbols-outlined text-sm">schedule</span> 4h</span>
+</div>
+</div>
+<div class="flex flex-col gap-3 p-5">
+<h3 class="text-xl font-bold text-text-light dark:text-text-dark font-serif">Exploração Ecológica</h3>
+<p class="text-sm font-normal leading-normal text-text-muted-light dark:text-text-muted-dark">Conecte-se com a fauna e flora locais em trilhas guiadas e aprenda sobre nosso ecossistema.</p>
+<button class="mt-2 flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-background-dark text-sm font-bold leading-normal transition-colors hover:bg-primary/90">
+<span class="truncate">Ver Roteiro</span>
+</button>
+</div>
+</div>
+</div>
+<div class="p-4 @container mt-8">
+<div class="flex flex-1 flex-col items-start justify-between gap-4 rounded-xl border border-primary/30 bg-primary/10 p-6 @[480px]:flex-row @[480px]:items-center">
+<div class="flex flex-col gap-1">
+<p class="text-text-light dark:text-text-dark text-lg font-bold leading-tight font-serif">Crie seu Próprio Roteiro</p>
+<p class="text-text-muted-light dark:text-text-muted-dark text-base font-normal leading-normal">
+                                Em breve, você poderá montar uma experiência única, escolhendo seus pontos de interesse favoritos.
+                            </p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-5 bg-accent-blue text-white text-sm font-bold leading-normal shadow-md transition-colors hover:bg-accent-blue/90">
+<span class="truncate">Aguarde Novidades</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body>
+</html>
